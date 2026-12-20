@@ -33,6 +33,7 @@ let randomizedIncrement = incrementRandomizerRange * randn_bm()
 let items = []
 let candyCanesJumped = 0
 const winCount = 30
+let died = false
 
 const background = new Image()
 background.src = "/background.png"
@@ -59,13 +60,22 @@ function randn_bm() {
 }
 
 function checkCollision(dinoX, dinoY, caneX, caneY) {
+    let xsame = false
+    let ysame = false
+
     // checking x
+    if (dinoX < caneX + candyCaneWidth && dinoX + dinoWidth > caneX) {xsame = true}
 
     // checking y
+    if (dinoY < caneY + candyCaneHeight && dinoY + dinoHeight > caneY) {ysame = true}
+
+    return xsame && ysame
 }
 
 function update(timeDiff) {
     caneTimer += timeDiff
+
+    // jump dino
     if (dinoState.isJumping) {
         // note: subtraction because 0 is higher up, higher numbers are lower down
         dinoState.ypos -= dinoState.jumpVelCurrent
@@ -76,9 +86,10 @@ function update(timeDiff) {
             dinoState.ypos = initialDinoHeightPos
         }
     }
-    // generate new candy canes at intervals
+
+    // generate new candy canes at time intervals
     console.log(randomizedIncrement)
-    if (caneTimer >= caneIncrement + randomizedIncrement) { // need to randomize later
+    if (caneTimer >= caneIncrement + randomizedIncrement) {
         let candyCane = {
             xpos: window.innerWidth, 
             vel: candyCaneSpeed, // needs to scale later
@@ -87,6 +98,8 @@ function update(timeDiff) {
         caneTimer = 0
         randomizedIncrement = incrementRandomizerRange * randn_bm()
     }
+
+    // refresh candy cane list by removing old ones and keeping those currently on the screen
     let newItems = items
     for (let i = 0; i<items.length; i++) {
         items[i].xpos -= items[i].vel
@@ -97,9 +110,18 @@ function update(timeDiff) {
     candyCanesJumped += items.length - newItems.length
     items = newItems
 
+    // move background and loop if necessary
     backgroundX -= candyCaneSpeed*0.5
     if (backgroundX < -backgroundWidth) {
         backgroundX = 0
+    }
+
+    // check for a collision
+    for (let i = 0; i < newItems.length; i++) {
+        let collided = checkCollision(0, dinoState.ypos, newItems[i].xpos, initialDinoHeightPos + dinoHeight - candyCaneHeight)
+        if (collided == true) {
+            died = true
+        }
     }
 
     if (candyCanesJumped >= winCount) {
@@ -109,17 +131,25 @@ function update(timeDiff) {
 
 // draw current world state
 function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.globalAlpha = 0.3
-    ctx.drawImage(background, backgroundX, 0, backgroundWidth, backgroundHeight)
-    ctx.drawImage(backgroundBackup, backgroundX+backgroundWidth, 0, backgroundWidth, backgroundHeight)
-    ctx.globalAlpha = 1
-    ctx.drawImage(dino, 0, dinoState.ypos, dinoWidth, dinoHeight)
-    for (let i = 0; i < items.length; i++) {
-        ctx.drawImage(candyCane, items[i].xpos, initialDinoHeightPos + dinoHeight - candyCaneHeight, candyCaneWidth, candyCaneHeight)
+    if (died == true) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.font = "20px Times New Roman"
+        ctx.fillStyle = "red"
+        const measurements = ctx.measureText("You Lost :(")
+        ctx.fillText("You Lost :(", window.innerWidth/2 - measurements.width, 150)
+    } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.globalAlpha = 0.3
+        ctx.drawImage(background, backgroundX, 0, backgroundWidth, backgroundHeight)
+        ctx.drawImage(backgroundBackup, backgroundX+backgroundWidth, 0, backgroundWidth, backgroundHeight)
+        ctx.globalAlpha = 1
+        ctx.drawImage(dino, 0, dinoState.ypos, dinoWidth, dinoHeight)
+        for (let i = 0; i < items.length; i++) {
+            ctx.drawImage(candyCane, items[i].xpos, initialDinoHeightPos + dinoHeight - candyCaneHeight, candyCaneWidth, candyCaneHeight)
+        }
+        ctx.font = "20px Times New Roman"
+        ctx.fillText("Score: " + String(candyCanesJumped), window.innerWidth - 90, 30)
     }
-    ctx.font = "20px Times New Roman"
-    ctx.fillText("Score: " + String(candyCanesJumped), window.innerWidth - 85, 30)
 }
 
 function gameLoop(timestamp) {
