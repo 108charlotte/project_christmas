@@ -166,7 +166,14 @@ window.requestAnimationFrame(gameLoop)
 
 document.addEventListener("keydown", event => {
     if (event.code === 'Space') {
-        dinoState.isJumping = true
+        if (died == false) {
+            dinoState.isJumping = true
+        } else {
+            // resetting all necessary variables
+            died = false
+            caneTimer = 0
+            candyCanesJumped = 0
+        }
     }
 })
 
