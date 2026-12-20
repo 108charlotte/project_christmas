@@ -9,14 +9,15 @@ const dinoWidth = 70
 const dinoHeight = dinoWidth * (dino.naturalHeight/dino.naturalWidth)
 
 const initialDinoHeightPos = 100
-let jumpVelInitial = 13
-const downwardAccel = 1
+let jumpVelInitial = 9
+const downwardAccel = 0.5
 
 let dinoState = {
     ypos: initialDinoHeightPos, 
     jumpVelCurrent: jumpVelInitial, 
     accel: downwardAccel, 
-    isJumping: false // can be set to true with user input, set back to false when dinoHeightPos == initialDinoHeightPos
+    isJumping: false, // can be set to true with user input, set back to false when dinoHeightPos == initialDinoHeightPos
+    xpos: 0
 }
 
 const candyCane = new Image()
@@ -32,8 +33,20 @@ let randomizedIncrement = incrementRandomizerRange * randn_bm()
 
 let items = []
 let candyCanesJumped = 0
-const winCount = 30
+const winCount = 1
 let died = false
+let winning = false
+
+const lincolnTunnel = new Image()
+lincolnTunnel.src = "/lincoln-tunnel.jpg"
+const lincolnTunnelHeight = 200
+const lincolnTunnelWidth = lincolnTunnelHeight * (lincolnTunnel.naturalWidth / lincolnTunnel.naturalHeight)
+let tunnelOpacity = 1
+
+const christmasTree = new Image()
+christmasTree.src = "/tree.png"
+const christmasTreeHeight = 200
+const christmasTreeWidth = christmasTreeHeight * (christmasTree.naturalWidth/christmasTree.naturalHeight)
 
 const background = new Image()
 background.src = "/background.png"
@@ -73,6 +86,19 @@ function checkCollision(dinoX, dinoY, caneX, caneY) {
 }
 
 function update(timeDiff) {
+    // stop all gameplay if dead
+    if (died) {return}
+
+    // move dino to lincoln tunnel if winning
+    if (winning) {
+        if (dinoState.xpos + dinoWidth < window.innerWidth - lincolnTunnelWidth/2) {
+            dinoState.xpos += 5
+        } else if (tunnelOpacity > 0) {
+            tunnelOpacity -= 0.1
+        }
+        return
+    }
+
     caneTimer += timeDiff
 
     // jump dino
@@ -125,28 +151,46 @@ function update(timeDiff) {
     }
 
     if (candyCanesJumped >= winCount) {
-
+        winning = true
     }
 }
 
 // draw current world state
 function draw() {
-    if (died == true) {
+    if (died) {
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         ctx.font = "20px Times New Roman"
         ctx.fillStyle = "red"
         const measurements = ctx.measureText("You Lost :(")
         ctx.fillText("You Lost :(", window.innerWidth/2 - measurements.width, 150)
+    } else if (winning) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.globalAlpha = 0.3
+        ctx.drawImage(background, backgroundX, 0, backgroundWidth, backgroundHeight)
+        ctx.drawImage(backgroundBackup, backgroundX+backgroundWidth, 0, backgroundWidth, backgroundHeight)
+        ctx.globalAlpha = 1
+
+        if (tunnelOpacity <= 0) {
+            ctx.drawImage(christmasTree, window.innerWidth - lincolnTunnelWidth + 10, 0, christmasTreeWidth, christmasTreeHeight) // over to the right from where the tunnel was
+            ctx.drawImage(dino, dinoState.xpos, dinoState.ypos, dinoWidth, dinoHeight)
+
+        } else {
+            ctx.globalAlpha = tunnelOpacity
+            ctx.drawImage(lincolnTunnel, window.innerWidth - lincolnTunnelWidth, 0, lincolnTunnelWidth, lincolnTunnelHeight)
+            ctx.globalAlpha = 1
+            ctx.drawImage(dino, dinoState.xpos, dinoState.ypos, dinoWidth, dinoHeight)
+        }
     } else {
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         ctx.globalAlpha = 0.3
         ctx.drawImage(background, backgroundX, 0, backgroundWidth, backgroundHeight)
         ctx.drawImage(backgroundBackup, backgroundX+backgroundWidth, 0, backgroundWidth, backgroundHeight)
         ctx.globalAlpha = 1
-        ctx.drawImage(dino, 0, dinoState.ypos, dinoWidth, dinoHeight)
+        ctx.drawImage(dino, dinoState.xpos, dinoState.ypos, dinoWidth, dinoHeight)
         for (let i = 0; i < items.length; i++) {
             ctx.drawImage(candyCane, items[i].xpos, initialDinoHeightPos + dinoHeight - candyCaneHeight, candyCaneWidth, candyCaneHeight)
         }
+        ctx.fillStyle = "black"
         ctx.font = "20px Times New Roman"
         ctx.fillText("Score: " + String(candyCanesJumped), window.innerWidth - 90, 30)
     }
@@ -166,13 +210,21 @@ window.requestAnimationFrame(gameLoop)
 
 document.addEventListener("keydown", event => {
     if (event.code === 'Space') {
-        if (died == false) {
-            dinoState.isJumping = true
-        } else {
+        if (died) {
             // resetting all necessary variables
             died = false
             caneTimer = 0
             candyCanesJumped = 0
+            items = []
+
+            // reset all dino states
+            dinoState.xpos = 0
+            dinoState.ypos = initialDinoHeightPos
+            dinoState.isJumping = false
+            dinoState.jumpVelCurrent = jumpVelInitial
+            backgroundX = 0
+        } else if (!winning & !dinoState.isJumping) {
+            dinoState.isJumping = true
         }
     }
 })
