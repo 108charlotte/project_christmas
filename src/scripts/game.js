@@ -277,7 +277,7 @@ function beginGame() {
     let lastRender = 0
     window.requestAnimationFrame(gameLoop)
 
-    document.addEventListener("keydown", event => {
+    function resetOrJump() {
         if (event.code === 'Space') {
             if (died) {
                 // resetting all necessary variables
@@ -296,7 +296,9 @@ function beginGame() {
                 dinoState.isJumping = true
             }
         }
-    })
 
-    document.addEventListener("click", e => {dinoState.isJumping = true})
+    }
+
+    document.addEventListener("keydown", resetOrJump)
+    document.addEventListener("click", resetOrJump)
 }
