@@ -54,9 +54,9 @@ function beginGame() {
     const dinoWidth = 70
     const dinoHeight = dinoWidth * (dino.naturalHeight/dino.naturalWidth)
 
-    const initialDinoHeightPos = 100
-    let jumpVelInitial = 9
-    const downwardAccel = 0.43 
+    const initialDinoHeightPos = 200
+    let jumpVelInitial = 11
+    const downwardAccel = 0.6
 
     let dinoState = {
         ypos: initialDinoHeightPos, 
@@ -77,8 +77,8 @@ function beginGame() {
 
     let items = []
     let itemsJumped = 0
-    const winCount = 30
-    const transitionCount = 10 // 2 candy canes jumped then transitions into gumdrops as obstacles
+    const winCount = 20
+    const transitionCount = 10 // # candy canes jumped then transitions into gumdrops as obstacles
     let died = false
     let winning = false
 
@@ -98,9 +98,17 @@ function beginGame() {
     const gumdropSpeed = 10
 
     const backgroundSpeed = candyCaneSpeed
-    const backgroundHeight = 200
+    const backgroundHeight = 300
     const backgroundWidth = (background.naturalWidth / background.naturalHeight) * backgroundHeight
     let backgroundX = 0
+
+    console.log({
+    naturalWidth: dino.naturalWidth,
+    naturalHeight: dino.naturalHeight,
+    devicePixelRatio: window.devicePixelRatio,
+    displayedWidth: dinoWidth,
+    displayedHeight: dinoHeight
+})
 
 
     // utility function for randomization from: 
