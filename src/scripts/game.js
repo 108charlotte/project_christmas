@@ -16,6 +16,9 @@ lincolnTunnel.src = "/lincoln-tunnel.jpg"
 const christmasTree = new Image()
 christmasTree.src = "/tree.png"
 
+const raccoon = new Image()
+raccoon.src = "/raccoon.png"
+
 const pinkGumdrop = new Image()
 pinkGumdrop.src = "/pink-gumdrop.png"
 const blueGumdrop = new Image()
@@ -30,7 +33,7 @@ const backgroundBackup = new Image()
 backgroundBackup.src = "/background.png"
 
 let numLoadedImages = 0
-let totalNumImages = 9
+let totalNumImages = 10
 
 function checkLoad() {
     numLoadedImages++
@@ -48,6 +51,7 @@ blueGumdrop.onload = checkLoad
 purpleGumdrop.onload = checkLoad
 background.onload = checkLoad
 backgroundBackup.onload = checkLoad
+raccoon.onload = checkLoad
 
 // proceed now that all images are loaded
 function beginGame() {
@@ -68,7 +72,7 @@ function beginGame() {
 
     const candyCaneWidth = 25
     const candyCaneHeight = candyCaneWidth*(candyCane.naturalHeight/candyCane.naturalWidth)
-    const candyCaneSpeed = 5
+    const candyCaneSpeed = 6
 
     let itemTimer = 0
     const itemIncrement = 1000
@@ -89,6 +93,11 @@ function beginGame() {
     const christmasTreeHeight = 200
     const christmasTreeWidth = christmasTreeHeight * (christmasTree.naturalWidth/christmasTree.naturalHeight)
 
+    const raccoonWidth = 75
+    const raccoonHeight = raccoonWidth * (raccoon.naturalHeight/raccoon.naturalWidth)
+    const raccoonSpeed = 7
+    let seenRaccoon = false
+
     const gumdrops = [pinkGumdrop, blueGumdrop, purpleGumdrop]
     const gumdropWidth = 50
     const gumdropHeights = [] // one for each gumdrop
@@ -101,15 +110,6 @@ function beginGame() {
     const backgroundHeight = 300
     const backgroundWidth = (background.naturalWidth / background.naturalHeight) * backgroundHeight
     let backgroundX = 0
-
-    console.log({
-    naturalWidth: dino.naturalWidth,
-    naturalHeight: dino.naturalHeight,
-    devicePixelRatio: window.devicePixelRatio,
-    displayedWidth: dinoWidth,
-    displayedHeight: dinoHeight
-})
-
 
     // utility function for randomization from: 
     // Source - https://stackoverflow.com/a/49434653
@@ -170,7 +170,28 @@ function beginGame() {
         // generate new obstacles at randomized time intervals
         console.log(randomizedIncrement)
         if (itemTimer >= itemIncrement + randomizedIncrement) {
-            if (itemsJumped > transitionCount) {
+            if (itemsJumped < transitionCount) {
+                let candyCaneItem = {
+                    type: "candyCane", 
+                    image: candyCane, 
+                    width: candyCaneWidth, 
+                    height: candyCaneHeight, 
+                    xpos: window.innerWidth, 
+                    vel: candyCaneSpeed
+                }
+                items.push(candyCaneItem)
+            } else if (!seenRaccoon) {
+                let raccoonItem = {
+                    type: "raccoon", 
+                    image: raccoon, 
+                    width: raccoonWidth, 
+                    height: raccoonHeight, 
+                    xpos: window.innerWidth, 
+                    vel: raccoonSpeed, 
+                }
+                items.push(raccoonItem)
+                seenRaccoon = true
+            } else {
                 const choice = Math.floor(Math.random()*3)
                 let gumdropItem = {
                     type: "gumdrop", 
@@ -181,16 +202,6 @@ function beginGame() {
                     vel: gumdropSpeed
                 }
                 items.push(gumdropItem)
-            } else {
-                let candyCaneItem = {
-                    type: "candyCane", 
-                    image: candyCane, 
-                    width: candyCaneWidth, 
-                    height: candyCaneHeight, 
-                    xpos: window.innerWidth, 
-                    vel: candyCaneSpeed
-                }
-                items.push(candyCaneItem)
             }
             itemTimer = 0
             randomizedIncrement = incrementRandomizerRange * randn_bm()
@@ -288,6 +299,7 @@ function beginGame() {
             itemTimer = 0
             itemsJumped = 0
             items = []
+            seenRaccoon = false
 
             // reset all dino states
             dinoState.xpos = 0
