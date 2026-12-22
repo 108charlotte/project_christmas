@@ -207,7 +207,11 @@ function beginGame() {
         }
 
         // move background and loop around if necessary
-        backgroundX -= candyCaneSpeed*0.5
+        if (itemsJumped > transitionCount) {
+            backgroundX -= gumdropSpeed*0.5 // speed up background speed just marginally
+        } else {
+            backgroundX -= candyCaneSpeed*0.5
+        }
         if (backgroundX < -backgroundWidth) {
             backgroundX = 0
         }
@@ -278,27 +282,28 @@ function beginGame() {
     window.requestAnimationFrame(gameLoop)
 
     function resetOrJump() {
-        if (event.code === 'Space') {
-            if (died) {
-                // resetting all necessary variables
-                died = false
-                itemTimer = 0
-                itemsJumped = 0
-                items = []
+        if (died) {
+            // resetting all necessary variables
+            died = false
+            itemTimer = 0
+            itemsJumped = 0
+            items = []
 
-                // reset all dino states
-                dinoState.xpos = 0
-                dinoState.ypos = initialDinoHeightPos
-                dinoState.isJumping = false
-                dinoState.jumpVelCurrent = jumpVelInitial
-                backgroundX = 0
-            } else if (!winning & !dinoState.isJumping) {
-                dinoState.isJumping = true
-            }
+            // reset all dino states
+            dinoState.xpos = 0
+            dinoState.ypos = initialDinoHeightPos
+            dinoState.isJumping = false
+            dinoState.jumpVelCurrent = jumpVelInitial
+            backgroundX = 0
+        } else if (!winning & !dinoState.isJumping) {
+            dinoState.isJumping = true
         }
-
     }
 
-    document.addEventListener("keydown", resetOrJump)
+    document.addEventListener("keydown", e => {
+        if (e.code === 'Space') {
+            resetOrJump()
+        }
+    })
     document.addEventListener("click", resetOrJump)
 }
