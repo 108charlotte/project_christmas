@@ -242,6 +242,7 @@ function beginGame() {
 
     // draw current world state
     function draw() {
+        ctx.filter = "saturate(75%)"
         if (died) {
             ctx.clearRect(0, 0, canvas.width, canvas.height)
             ctx.font = "20px Times New Roman"
