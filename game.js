@@ -34,10 +34,13 @@ backgroundBackup.src = "public/background.png"
 
 let numLoadedImages = 0
 let totalNumImages = 10
+let fontLoaded = false
+
+document.fonts.load('20px "Mountains of Christmas"').then(() => (fontLoaded = true))
 
 function checkLoad() {
     numLoadedImages++
-    if (numLoadedImages == totalNumImages) {
+    if (numLoadedImages == totalNumImages && fontLoaded) {
         beginGame()
     }
 }
@@ -247,7 +250,7 @@ function beginGame() {
         ctx.filter = "saturate(75%)"
         if (died) {
             ctx.clearRect(0, 0, canvas.width, canvas.height)
-            ctx.font = "20px Times New Roman"
+            ctx.font = '20px "Mountains of Christmas"'
             ctx.fillStyle = "red"
             const measurements = ctx.measureText("You Lost :(")
             ctx.fillText("You Lost :(", window.innerWidth/2 - measurements.width, 150)
@@ -278,7 +281,7 @@ function beginGame() {
                 ctx.drawImage(items[i].image, items[i].xpos, initialDinoHeightPos + dinoHeight - items[i].height, items[i].width, items[i].height)
             }
             ctx.fillStyle = "black"
-            ctx.font = "20px Times New Roman"
+            ctx.font = '20px "Mountains of Christmas"'
             ctx.fillText("Score: " + String(itemsJumped), window.innerWidth - 90, 30)
         }
     }
