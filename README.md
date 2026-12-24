@@ -1,43 +1,13 @@
-# Astro Starter Kit: Minimal
+# Buddy the Elf's Christmas Journey
+All art (except for Buddy) was drawn with pixilart by me! Inspired by the following quote from **Elf**: 
+>"I passed through the seven levels of the candy cane forest, through the sea of swirly-twirly gum drops, and then I walked through the Lincoln Tunnel"
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Yes, this game is jank. A lot of that is deliberate! For example---WARNING GAME SPOILERS AHEAD---Elf <u>flying</u> into lincoln tunnel at the end wasn't originally intended, but I thought it was way too funny to get rid of. 
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+There are a few things I'd like to fix if I ever work on this game in the future. For example, I want to fix the graininess of the elf image after downsizing. But I'm pretty happy with how it turned out overall, as a fun christmas side-project! 
 
-## 🚀 Project Structure
+The raccoon, of course, is a tribute to the following scene: ![alt text](image.png)
 
-Inside of your Astro project, you'll see the following folders and files:
+I hope you enjoy :)
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Tip: if you're playing on a mobile device, try turning your phone to make it easier! 

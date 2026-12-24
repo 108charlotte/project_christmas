@@ -1,13 +1,9 @@
----
-
----
-
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/png" href="/page-logo.png" />
+		<link rel="icon" type="image/png" href="public/page-logo.png" />
 		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
 		<style>
 			#canvasBackground {
 				position: fixed; 
@@ -19,8 +15,6 @@
 	</head>
 	<body>
 		<canvas id="dinoGameCanvas" height="300"></canvas>
-		<script>
-		import "../scripts/game.js"
-		</script>
+		<script src="game.js"></script>
 	</body>
 </html>

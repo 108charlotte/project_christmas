@@ -5,32 +5,32 @@ canvas.width = window.innerWidth
 
 // image loading
 const dino = new Image()
-dino.src = "/elf.png"
+dino.src = "public/elf.png"
 
 const candyCane = new Image()
-candyCane.src = "/candyCane.png"
+candyCane.src = "public/candyCane.png"
 
 const lincolnTunnel = new Image()
-lincolnTunnel.src = "/lincoln-tunnel.jpg"
+lincolnTunnel.src = "public/lincoln-tunnel.jpg"
 
 const christmasTree = new Image()
-christmasTree.src = "/tree.png"
+christmasTree.src = "public/tree.png"
 
 const raccoon = new Image()
-raccoon.src = "/raccoon.png"
+raccoon.src = "public/raccoon.png"
 
 const pinkGumdrop = new Image()
-pinkGumdrop.src = "/pink-gumdrop.png"
+pinkGumdrop.src = "public/pink-gumdrop.png"
 const blueGumdrop = new Image()
-blueGumdrop.src = "/blue-gumdrop.png"
+blueGumdrop.src = "public/blue-gumdrop.png"
 const purpleGumdrop = new Image()
-purpleGumdrop.src = "/purple-gumdrop.png"
+purpleGumdrop.src = "public/purple-gumdrop.png"
 
 const background = new Image()
-background.src = "/background.png"
+background.src = "public/background.png"
 
 const backgroundBackup = new Image()
-backgroundBackup.src = "/background.png"
+backgroundBackup.src = "public/background.png"
 
 let numLoadedImages = 0
 let totalNumImages = 10
@@ -242,6 +242,8 @@ function beginGame() {
 
     // draw current world state
     function draw() {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.filter = "saturate(75%)"
         if (died) {
             ctx.clearRect(0, 0, canvas.width, canvas.height)
